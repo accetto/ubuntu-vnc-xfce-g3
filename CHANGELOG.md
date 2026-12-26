@@ -6,6 +6,29 @@
 
 ***
 
+### Release 26.12 (G3v10)
+
+This is the first `G3v10` release, introducing the images based on `Ubuntu 26.04 LTS (Resolute Raccoon)`.
+The previous version `G3v9` will still be available in this repository as the branch `archived-generation-g3v9`.
+
+- default base of the `latest` images is now `Ubuntu 26.04 LTS (Resolute Raccoon)`
+  - there is no `snap` included
+  - `Firefox` is the latest non-snap version from from the official Mozilla repository.
+  - `Chromium` is the latest non-snap version from the `Ubuntu 18.04 LTS` distribution
+  - `latest` images will be doubled by the tags with the prefix `26.04`
+  - `Wayland` is not used and the `Xfce4` desktop still uses `X11` and `X.org` sessions
+  - `VNC` and `noVNC` are still supported
+- images based on `Ubuntu 24.04 LTS` will still be published
+  - their tags will begin with the prefix `24.04`
+- images based on `Ubuntu 22.04 LTS` will still be published
+  - their tags will begin with the prefix `22.04`
+- images based on `Ubuntu 20.04 LTS` are deprecated and they will not be published any more
+  - they will be removed from the `Docker Hub` repository sometimes in the future
+
+Other changes:
+
+- desktop wallpaper can be configured in the added file `xfce4-desktop.xml`
+
 ### Release 26.10 (G3v9)
 
 This is the first `G3v9` release. It brings the following changes.
