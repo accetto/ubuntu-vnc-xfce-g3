@@ -255,6 +255,43 @@ WORKDIR "${HOME}"
 ### add '.bashrc' and similar resources
 COPY ./src/home "${HOME}"/
 
+### fix the backdrops bug
+RUN \
+    ln -s /usr/share/backgrounds/xfce/ /usr/share/xfce4/backdrops \
+    && mkdir -p ${HOME}/.config/xfce4/xfconf/xfce-perchannel-xml \
+    && cat > ${HOME}/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitorVNC-0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="color-style" type="int" value="0"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/xfce-flower.svg"/>
+        </property>
+        <property name="workspace1" type="empty">
+          <property name="color-style" type="int" value="0"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/xfce-flower.svg"/>
+        </property>
+        <property name="workspace2" type="empty">
+          <property name="color-style" type="int" value="0"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/xfce-flower.svg"/>
+        </property>
+        <property name="workspace3" type="empty">
+          <property name="color-style" type="int" value="0"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/xfce-flower.svg"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+EOF
+
 
 ###############
 ### stage_brave
@@ -310,38 +347,63 @@ RUN \
     --mount=type=cache,from=stage_cache,sharing=locked,source=/var/cache/apt,target=/var/cache/apt \
     --mount=type=cache,from=stage_cache,sharing=locked,source=/var/lib/apt,target=/var/lib/apt \
     --mount=type=cache,from=stage_cache,sharing=locked,source=/tmp/g3-cache/,target=/tmp/g3-cache/ \
-    CHROMIUM_VERSION="${ARG_CHROMIUM_VERSION}" \
-    CHROMIUM_DISTRO="${ARG_CHROMIUM_DISTRO}" \
-    &&  if [ ! -s /tmp/g3-cache/chromium/chromium-browser_"${CHROMIUM_VERSION}"_"${CHROMIUM_DISTRO}".deb ] ; then \
-            wget --show-progress --progress=bar:force:noscroll \
-                -q http://archive.ubuntu.com/ubuntu/pool/universe/c/chromium-browser/chromium-browser_"${CHROMIUM_VERSION}"_"${CHROMIUM_DISTRO}".deb \
-                -P /tmp/g3-cache/chromium ; \
-        fi \
-    &&  if [ ! -s /tmp/g3-cache/chromium/chromium-codecs-ffmpeg_"${CHROMIUM_VERSION}"_"${CHROMIUM_DISTRO}".deb ] ; then \
-            wget --show-progress --progress=bar:force:noscroll \
-                -q http://archive.ubuntu.com/ubuntu/pool/universe/c/chromium-browser/chromium-codecs-ffmpeg_"${CHROMIUM_VERSION}"_"${CHROMIUM_DISTRO}".deb \
-                -P /tmp/g3-cache/chromium ; \
-        fi \
-    &&  if [ ! -s /tmp/g3-cache/chromium/chromium-browser-l10n_"${CHROMIUM_VERSION}"_all.deb ] ; then \
-            wget --show-progress --progress=bar:force:noscroll \
-                -q http://archive.ubuntu.com/ubuntu/pool/universe/c/chromium-browser/chromium-browser-l10n_"${CHROMIUM_VERSION}"_all.deb \
-                -P /tmp/g3-cache/chromium ; \
-        fi \
-    &&  DEBIAN_FRONTEND=noninteractive apt-get install -y "${ARG_APT_NO_RECOMMENDS:+--no-install-recommends}" \
-        /tmp/g3-cache/chromium/chromium-codecs-ffmpeg_"${CHROMIUM_VERSION}"_"${CHROMIUM_DISTRO}".deb \
-        /tmp/g3-cache/chromium/chromium-browser_"${CHROMIUM_VERSION}"_"${CHROMIUM_DISTRO}".deb \
-        /tmp/g3-cache/chromium/chromium-browser-l10n_"${CHROMIUM_VERSION}"_all.deb \
-    &&  apt-mark hold chromium-browser
+    DEBIAN_FRONTEND=noninteractive apt-get update \
+    && apt-get install -y "${ARG_APT_NO_RECOMMENDS:+--no-install-recommends}" gnupg ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
 
+# Fetch the key via HTTPS instead of the HKPS keyserver
+RUN curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x5301FA4FD93244FBC6F6149982BB6851C64F6880" \
+     | gpg --dearmor -o /usr/share/keyrings/xtradeb-apps.gpg
+
+# Add the PPA source
+RUN . /etc/os-release \
+ && printf '%s\n' \
+      'Types: deb' \
+      'URIs: https://ppa.launchpadcontent.net/xtradeb/apps/ubuntu/' \
+      "Suites: ${VERSION_CODENAME}" \
+      'Components: main' \
+      'Signed-By: /usr/share/keyrings/xtradeb-apps.gpg' \
+      > /etc/apt/sources.list.d/xtradeb-apps.sources
+
+# Pin the snap shim
+RUN printf '%s\n' \
+      'Package: chromium-browser' \
+      'Pin: version 2:1snap*' \
+      'Pin-Priority: -1' \
+      '' \
+      'Package: chromium' \
+      'Pin: release o=LP-PPA-xtradeb-apps' \
+      'Pin-Priority: 700' \
+      > /etc/apt/preferences.d/chromium-real-deb
+
+# Update, purge snap shim, install real chromium
+RUN \
+    --mount=type=cache,from=stage_cache,sharing=locked,source=/var/cache/apt,target=/var/cache/apt \
+    --mount=type=cache,from=stage_cache,sharing=locked,source=/var/lib/apt,target=/var/lib/apt \
+    --mount=type=cache,from=stage_cache,sharing=locked,source=/tmp/g3-cache/,target=/tmp/g3-cache/ \
+    DEBIAN_FRONTEND=noninteractive apt-get update \
+    && apt-get purge -y --auto-remove chromium-browser chromium-snap || true \
+    && apt-get install -y "${ARG_APT_NO_RECOMMENDS:+--no-install-recommends}" chromium \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Verify chromium binary exists
+RUN test -x /usr/bin/chromium \
+    || { echo "ERROR: chromium binary not found at /usr/bin/chromium"; exit 1; }
+
+# Create wrapper
+RUN printf '%s\n' '#!/usr/bin/env bash' 'exec /usr/bin/chromium "$@"' \
+    > /usr/local/bin/chromium-browser \
+    && chmod +x /usr/local/bin/chromium-browser
+
+# Chromium desktop launcher
 COPY ./xfce-chromium/src/home/Desktop "${HOME}"/Desktop/
 COPY ./xfce-chromium/src/home/readme*.md "${HOME}"/
 
 ### Chromium browser requires some presets
-### Note that 'no-sandbox' flag is required, but intended for development only
-RUN \
-    echo \
-    "CHROMIUM_FLAGS='--no-sandbox --disable-gpu --user-data-dir --window-size=${VNC_RESOLUTION%x*},${VNC_RESOLUTION#*x} --window-position=0,0'" \
-    > "${HOME}"/.chromium-browser.init
+RUN printf '%s\n' \
+      '# Default Chromium flags for containerized use' \
+      'export CHROMIUM_FLAGS="--no-sandbox --disable-gpu"' \
+      > /etc/chromium.d/default-flags
 
 
 #################
