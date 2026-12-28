@@ -2,7 +2,7 @@
 
 ## Project `accetto/ubuntu-vnc-xfce-g3`
 
-Version: G3v9
+Version: G3v10
 
 ***
 
@@ -50,7 +50,7 @@ Version: G3v9
 
 This GitHub repository contains resources and tools for building Docker images for headless working.
 
-The images are based on [Ubuntu 24.04 and 22.04][docker-ubuntu] and include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
+The images are based on [Ubuntu 26.04, 24.04 and 22.04][docker-ubuntu] and include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
 The popular web browsers [Brave][brave], [Chromium][chromium] and [Firefox][firefox] are also included.
 
 This [User guide][this-user-guide] describes the images and how to use them.
@@ -110,15 +110,21 @@ The **first generation** (G1) contains the GitHub repository [accetto/ubuntu-vnc
 
 ### Project versions
 
-This file describes the **ninth version** (G3v9) of the project, which brings the following changes.
+This file describes the **tenth version** (G3v10) of the project, which brings the images based on `Ubuntu 26.04 LTS (Resolute Raccoon)` and new ways of installing the `Firefox` and `Chromium` web browsers.
 
-It goes around the problem with the current `containerd` and the improved building pipeline, which has been introduced in the release `25.05 (G3v8)`. See also the [feedback-issue-603].
+The `Firefox` browser is installed from the official Mozilla repository and the `Chromium` browser is installed from the well-known [xtradeb][xtradeb] third-party PPA.
 
-Since the *Docker Desktop* option `Use containerd for pulling and storing images` has been introduced some time ago, the command `docker build --cache-from=<local-helper-image-used-as-cache>` ignores the local helper image if the option is enabled.
-It always tries to pull the cache image from the registry instead of using the local image.
+Please note that the project keeps evolving, so always check the [CHANGELOG][this-changelog] for the latest changes.
 
-The new version uses the local file system for caching the helper images.
-This option seems to perform better and it is easier to maintain than the other possible option with a local registry.
+#### Previous versions
+
+The version `G3v9` went around the problem with the current `containerd` and the improved building pipeline, which has been introduced in the release `25.05 (G3v8)`. See also the [feedback-issue-603].
+
+Since the *Docker Desktop* option `Use containerd for pulling and storing images` has been introduced some time ago, the command `docker build --cache-from=<local-helper-image-used-as-cache>` ignored the local helper image if the option was enabled.
+It always tried to pull the cache image from the registry instead of using the local image.
+
+Since the version `G3v9` the local file system is used for caching the helper images.
+This option seemed to perform better and it was easier to maintain than the other possible option with a local registry.
 
 The path to the local helper cache is configurable via the environment variable `HELPER_IMAGE_CACHE_PATH`.
 The variable is expected to be set in the file `hooks/secrets.rc`.
@@ -131,13 +137,7 @@ The usage of the `stage_cache` layers has been also improved in all Dockerfiles,
 Also the optional building parameter `--pull` has been introduced for both builder scripts `builder.sh` and `ci-builder.sh`.
 It prevents builds from relying only on a possibly stale local base image.
 
-The version removes the support for the images based on `Ubuntu 20.04 LTS (Focal)` because it already reached its end-of-life.
-
-Please note that the project keeps evolving, so always check the [CHANGELOG][this-changelog] for the latest changes.
-
-#### Previous versions
-
-The previous versions are still available in this **GitHub** repository as the branches named as `archived-generation-g3v{d}`.
+The version `G3v9` also removed the support for the images based on `Ubuntu 20.04 LTS (Focal)` because it already reached its end-of-life.
 
 The version `G3v8` has brought some changes in the building pipeline and building utilities and it also fixed the problem with the badge service.
 
@@ -482,6 +482,7 @@ Credit goes to all the countless people and companies, who contribute to open so
 [novnc]: https://github.com/kanaka/noVNC
 [tigervnc]: http://tigervnc.org
 [xfce]: http://www.xfce.org
+[xtradeb]: https://xtradeb.net/
 
 [badge-github-stars]: https://img.shields.io/github/stars/accetto/ubuntu-vnc-xfce-g3?style=flat
 

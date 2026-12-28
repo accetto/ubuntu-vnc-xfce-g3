@@ -13,7 +13,7 @@
 
 This Docker Hub repository contains Docker images for headless working.
 
-The images are based on [Ubuntu 24.04 and 22.04 LTS][docker-ubuntu] and include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
+The images are based on [Ubuntu 26.04, 24.04 and 22.04 LTS][docker-ubuntu] and include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
 The popular web browser [Chromium][chromium] is also included.
 
 This [User guide][this-user-guide] describes the images and how to use them.
@@ -26,10 +26,15 @@ The following image tags are regularly built and published on Docker Hub:
 
 <!-- markdownlint-disable MD038 MD052 -->
 
-- `latest` (also as `24.04` or `noble`) based on `Ubuntu 24.04 LTS`
+- `latest` (also as `26.04` or `resolute`) based on `Ubuntu 26.04 LTS`
 
     ![badge_latest_created][badge_latest_created]` `
     [![badge_latest_version-sticker][badge_latest_version-sticker]][link_latest_version-sticker-verbose]
+
+- `24.04` (also as `noble`) based on `Ubuntu 24.04 LTS`
+
+    ![badge_24-04_created][badge_24-04_created]` `
+    [![badge_24-04_version-sticker][badge_24-04_version-sticker]][link_24-04_version-sticker-verbose]
 
 - `22.04` (also as `jammy`) based on `Ubuntu 22.04 LTS`
 
@@ -54,7 +59,7 @@ The main features and components of the images in the default configuration are:
 - current version of [tini][tini] as the entry-point initial process (PID 1)
 - support for overriding environment variables, VNC parameters, user and group (see [User guide][this-user-guide-using-containers])
 - support of **version sticker** (see [User guide][this-user-guide-version-sticker])
-- current version of [Chromium Browser][chromium] open-source web browser (from `Ubuntu 18.04 LTS` distribution)
+- current version of [Chromium Browser][chromium] open-source web browser (from the well-known [xtradeb][xtradeb] third-party PPA)
 
 The following **TCP** ports are exposed by default:
 
@@ -130,6 +135,7 @@ If you have a question or an idea and you don't want to open an issue, you can a
 [tigervnc]: http://tigervnc.org
 [tini]: https://github.com/krallin/tini
 [xfce]: http://www.xfce.org
+[xtradeb]: https://xtradeb.net/
 
 [badge-github-release]: https://img.shields.io/github/v/release/accetto/ubuntu-vnc-xfce-g3
 
