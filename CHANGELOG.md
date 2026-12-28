@@ -28,7 +28,8 @@ The previous version `G3v9` will still be available in this repository as the br
 Other changes:
 
 - A problem with the `Xfce4` desktop backdrops in the `Ubuntu 26.04` has been fixed.
-- The hook script `release_of` is currently not used but it's kept for future use and as an implementation example.
+- The hook script `release_of` is not used any more, but it's kept for possible future use and as an implementation example.
+- The environment variable `RELEASE_OF_OVERRIDE_chromium_1804`, introduced in the previous release, is not supported any more.
 
 ### Release 26.10 (G3v9)
 
