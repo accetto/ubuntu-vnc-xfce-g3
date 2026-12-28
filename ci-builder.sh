@@ -107,10 +107,10 @@ Usage: <script> <mode> <argument> [<optional-argument>]...
                   |(pull|update-gists|list|helper-help)
 <mode>         := (group|family)
 <blend>        := pivotal
-                  |(complete[-latest|-noble|-24.04|-jammy|-22.04|-brave|-chromium|-firefox])
-                  |(latest|noble|24.04|jammy|22.04[-brave|-chromium|-firefox])
+                  |(complete[-latest|-resolute|-26.04|-noble|-24.04|-jammy|-22.04|-brave|-chromium|-firefox])
+                  |(latest|resolute|26.04|noble|24.04|jammy|22.04[-brave|-chromium|-firefox])
                   |(any)
-<parent-blend> := (complete)|(latest|24.04|noble|jammy|22.04[-brave|-chromium|-firefox])
+<parent-blend> := (complete)|(latest|resolute|26.04|noble|24.04|jammy|22.04[-brave|-chromium|-firefox])
 <child-suffix> := depends on context, e.g. '-ver1|-ver2' (currently none supported)
 
 Group mode : All images are processed independently.
@@ -320,52 +320,66 @@ main() {
             pivotal)
 
                 clear_log
-                build_group "${command}" "latest" "jammy" "latest-firefox" "jammy-firefox" "latest-brave" "jammy-brave" "latest-chromium" "jammy-chromium"
+                build_group "${command}" "latest" "noble" "jammy" \
+                    "latest-brave" "noble-brave" "jammy-brave" \
+                    "latest-chromium" "noble-chromium" "jammy-chromium" \
+                    "latest-firefox" "noble-firefox" "jammy-firefox"
                 ;;
 
             complete)
 
                 clear_log
-                build_group "${command}" "latest" "jammy" "latest-firefox" "jammy-firefox" "latest-brave" "jammy-brave" "latest-chromium" "jammy-chromium" 
+                build_group "${command}" "latest" "noble" "jammy" \
+                    "latest-brave" "noble-brave" "jammy-brave" \
+                    "latest-chromium" "noble-chromium" "jammy-chromium" \
+                    "latest-firefox" "noble-firefox" "jammy-firefox"
                 ;;
 
-            complete-latest | complete-24.04)
+            complete-latest )
 
                 clear_log
-                build_group "${command}" "latest" "latest-firefox" "latest-brave" "latest-chromium"
+                build_group "${command}" "latest" "latest-brave" "latest-chromium" "latest-firefox"
                 ;;
 
-            complete-noble)
+            complete-resolute | complete-26.04)
 
                 clear_log
-                build_group "${command}" "noble" "noble-firefox" "noble-brave" "noble-chromium"
+                build_group "${command}" "resolute" "resolute-brave" "resolute-chromium" "resolute-firefox"
+                ;;
+
+            complete-noble | complete-24.04)
+
+                clear_log
+                build_group "${command}" "noble" "noble-brave" "noble-chromium" "noble-firefox"
                 ;;
 
             complete-jammy | complete-22.04)
 
                 clear_log
-                build_group "${command}" "jammy" "jammy-firefox" "jammy-brave" "jammy-chromium"
+                build_group "${command}" "jammy" "jammy-brave" "jammy-chromium" "jammy-firefox"
                 ;;
 
             complete-brave)
 
                 clear_log
-                build_group "${command}" "latest-brave" "jammy-brave"
+                build_group "${command}" "latest-brave" "noble-brave" "jammy-brave"
                 ;;
             
             complete-chromium)
 
                 clear_log
-                build_group "${command}" "latest-chromium" "jammy-chromium"
+                build_group "${command}" "latest-chromium" "noble-chromium" "jammy-chromium"
                 ;;
 
             complete-firefox)
 
                 clear_log
-                build_group "${command}" "latest-firefox" "jammy-firefox"
+                build_group "${command}" "latest-firefox" "noble-chromium" "jammy-firefox"
                 ;;
 
             latest | latest-brave | latest-chromium | latest-firefox | \
+                resolute | resolute-brave | resolute-chromium | resolute-firefox | \
+                26.04 | 26.04-brave | 26.04-chromium | 26.04-firefox | \
                 noble | noble-brave | noble-chromium | noble-firefox | \
                 24.04 | 24.04-brave | 24.04-chromium | 24.04-firefox | \
                 jammy | jammy-brave | jammy-chromium | jammy-firefox | \
@@ -410,8 +424,10 @@ main() {
                 ;;
 
             latest | latest-brave | latest-chromium | latest-firefox | \
+            resolute | resolute-brave | resolute-chromium | resolute-firefox | \
             noble | noble-brave | noble-chromium | noble-firefox | \
             jammy | jammy-brave | jammy-chromium | jammy-firefox | \
+            26.04 | 26.04-brave | 26.04-chromium | 26.04-firefox | \
             24.04 | 24.04-brave | 24.04-chromium | 24.04-firefox | \
             22.04 | 22.04-brave | 22.04-chromium | 22.04-firefox )
 

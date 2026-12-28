@@ -55,17 +55,17 @@ Usage: <script> <mode> <argument> [<optional-argument>]...
 
     ./ci-builder.sh [<options>] <command> group <blend> [<blend>]...
     ./ci-builder.sh [<options>] <command> family <parent-blend> [<child-suffix>]...
-    ./ci-builder.sh [--log-all] log get (digest|stickers|timing|errors)
+    ./ci-builder.sh [--log-all] log get (digest|stickers|timing|errors|deploy)
 
-<options>      := (--log-all|--no-cache) 
+<options>      := (--log-all|--no-cache|--pull) 
 <command>      := (all|all-no-push)
                   |(pull|update-gists|list|helper-help)
 <mode>         := (group|family)
 <blend>        := pivotal
-                  |(complete[-latest|-noble|-jammy|-focal|24.04|22.04|20.04|-chromium|-firefox])
-                  |(latest|noble|jammy|focal|24.04|22.04|20.04[-chromium|-firefox])
+                  |(complete[-latest|-resolute|-26.04|-noble|-24.04|-jammy|-22.04|-brave|-chromium|-firefox])
+                  |(latest|resolute|26.04|noble|24.04|jammy|22.04[-brave|-chromium|-firefox])
                   |(any)
-<parent-blend> := (complete)|(latest|noble|jammy|focal|24.04|22.04|20.04[-chromium|-firefox])
+<parent-blend> := (complete)|(latest|resolute|26.04|noble|24.04|jammy|22.04[-brave|-chromium|-firefox])
 <child-suffix> := depends on context, e.g. '-ver1|-ver2' (currently none supported)
 
 Group mode : All images are processed independently.

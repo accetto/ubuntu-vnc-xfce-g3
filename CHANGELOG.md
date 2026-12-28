@@ -6,6 +6,31 @@
 
 ***
 
+### Release 26.12 (G3v10)
+
+This is the first `G3v10` release, introducing the images based on `Ubuntu 26.04 LTS (Resolute Raccoon)`.
+The previous version `G3v9` will still be available in this repository as the branch `archived-generation-g3v9`.
+
+- default base of the `latest` images is now `Ubuntu 26.04 LTS (Resolute Raccoon)`
+  - there is no `snap` included
+  - `Firefox` is the latest non-snap version from the official Mozilla repository.
+  - `Chromium` is the latest non-snap version from the well-known [xtradeb][xtradeb] third-party PPA
+  - `latest` images will be doubled by the tags with the prefix `26.04`
+  - `Wayland` is not used and the `Xfce4` desktop still uses `X11` and `X.org` sessions
+  - `VNC` and `noVNC` are still supported
+- images based on `Ubuntu 24.04 LTS` will still be published
+  - their tags will begin with the prefix `24.04`
+- images based on `Ubuntu 22.04 LTS` will still be published
+  - their tags will begin with the prefix `22.04`
+- images based on `Ubuntu 20.04 LTS` are deprecated and they will not be published any more
+  - resources for building these images have already been removed in the previous release and the images already published will be removed from the **Docker Hub** repositories sometimes in the near future
+
+Other changes:
+
+- A problem with the `Xfce4` desktop backdrops in the `Ubuntu 26.04` has been fixed.
+- The hook script `release_of` is not used any more, but it's kept for possible future use and as an implementation example.
+- The environment variable `RELEASE_OF_OVERRIDE_chromium_1804`, introduced in the previous release, is not supported any more.
+
 ### Release 26.10 (G3v9)
 
 This is the first `G3v9` release. It brings the following changes.
@@ -739,3 +764,5 @@ This is just a maintenance release.
 [feedback-issue-603]: https://github.com/docker/desktop-feedback/issues/603
 
 [docker-build-command]: https://docs.docker.com/reference/cli/docker/buildx/build/
+
+[xtradeb]: https://xtradeb.net/

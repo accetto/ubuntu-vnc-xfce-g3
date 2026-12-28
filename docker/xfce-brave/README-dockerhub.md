@@ -13,7 +13,7 @@
 
 This Docker Hub repository contains Docker images for headless working.
 
-The images are based on [Ubuntu 24.04 and 22.04 LTS][docker-ubuntu] and include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
+The images are based on [Ubuntu 26.04, 24.04 and 22.04 LTS][docker-ubuntu] and include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
 The popular open-source web browser [Brave][brave] with a built-in private AI assistant is also included.
 
 This [User guide][this-user-guide] describes the images and how to use them.
@@ -26,10 +26,15 @@ The following image tags are regularly built and published on Docker Hub:
 
 <!-- markdownlint-disable MD038 MD052 -->
 
-- `latest` (also as `24.04` or `noble`) based on `Ubuntu 24.04 LTS`
+- `latest` (also as `26.04` or `resolute`) based on `Ubuntu 26.04 LTS`
 
     ![badge_latest_created][badge_latest_created]` `
     [![badge_latest_version-sticker][badge_latest_version-sticker]][link_latest_version-sticker-verbose]
+
+- `24.04` (also as `noble`) based on `Ubuntu 24.04 LTS`
+
+    ![badge_24-04_created][badge_24-04_created]` `
+    [![badge_24-04_version-sticker][badge_24-04_version-sticker]][link_24-04_version-sticker-verbose]
 
 - `22.04` (also as `jammy`) based on `Ubuntu 22.04 LTS`
 

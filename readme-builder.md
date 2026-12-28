@@ -33,10 +33,10 @@ This script can:
 
 Usage: ./builder.sh <blend> <command> [<docker-cli-options>]
 
-blend   := (latest|noble|24.04|jammy|22.04|focal|20.04)[-chromium|-firefox]
+blend   := (latest|resolute|26.04|noble|24.04|jammy|22.04)[-brave|-chromium|-firefox]
 command := (all|all-no-push)|(pre_build|build|push|post_push|cache)
 
-The <docker-cli-options> (e.g. '--no-cache') are passed to the Docker CLI commands used internally.
+The <docker-cli-options> (e.g. '--no-cache', '--target' or '--pull') are passed to the Docker CLI commands used internally.
 
 The script creates a complete execution log.
 ```
