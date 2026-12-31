@@ -49,6 +49,9 @@ main() {
 
         echo "${result}"
     else
+        ### log the unexpected 'curl' response into the log file
+        echo -e "\n${response}\n" >> "${curl_output}"
+
         echo "ERROR: Exiting '${0}' with code '1' because unable to get version of '${subject}'"
         echo "ERROR: Unexpected CURL response (see the file '${curl_output}')"
         return 1

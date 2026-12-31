@@ -482,7 +482,9 @@ Credit goes to all the countless people and companies, who contribute to open so
 [novnc]: https://github.com/kanaka/noVNC
 [tigervnc]: http://tigervnc.org
 [xfce]: http://www.xfce.org
-[xtradeb]: https://xtradeb.net/
+
+<!-- [xtradeb]: https://xtradeb.net/ -->
+[xtradeb]: https://launchpad.net/~xtradeb
 
 [badge-github-stars]: https://img.shields.io/github/stars/accetto/ubuntu-vnc-xfce-g3?style=flat
 

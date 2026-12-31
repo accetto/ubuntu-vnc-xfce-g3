@@ -91,4 +91,5 @@ The actual content of a particular image build is controlled by the *feature var
 
 [chromium]: https://www.chromium.org/Home
 
-[xtradeb]: https://xtradeb.net/
+<!-- [xtradeb]: https://xtradeb.net/ -->
+[xtradeb]: https://launchpad.net/~xtradeb
