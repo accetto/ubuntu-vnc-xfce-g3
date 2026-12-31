@@ -135,7 +135,9 @@ If you have a question or an idea and you don't want to open an issue, you can a
 [tigervnc]: http://tigervnc.org
 [tini]: https://github.com/krallin/tini
 [xfce]: http://www.xfce.org
-[xtradeb]: https://xtradeb.net/
+
+<!-- [xtradeb]: https://xtradeb.net/ -->
+[xtradeb]: https://launchpad.net/~xtradeb
 
 [badge-github-release]: https://img.shields.io/github/v/release/accetto/ubuntu-vnc-xfce-g3
 

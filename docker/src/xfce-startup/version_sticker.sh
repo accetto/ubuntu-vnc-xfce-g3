@@ -95,7 +95,7 @@ main() {
 
             sticker="${sticker}-chromium${chromium}"
 
-        elif [[ -n "${firefox}" ]]; then
+        elif [[ -n "${firefox}" ]] ; then
 
             sticker="${sticker}-firefox${firefox}"
         fi

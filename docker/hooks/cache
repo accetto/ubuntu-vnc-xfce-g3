@@ -172,34 +172,6 @@ cache_websockify() {
     refresh_file "${section}" "${file}" "${source_url}" "${target}"
 }
 
-cache_chromium() {
-    local section="chromium"
-    local source_base_url="http://archive.ubuntu.com/ubuntu/pool/universe/c/chromium-browser"
-    local target_path="${_cache}/${section}"
-    local file=""
-    local target=""
-
-    mkdir -p "${target_path}"
-
-    file="chromium-browser_${CHROMIUM_VERSION}_${CHROMIUM_DISTRO}.deb"
-    source_url="${source_base_url}/${file}"
-    target="${target_path}/${file}"
-
-    refresh_file "${section}" "${file}" "${source_url}" "${target}"
-
-    file="chromium-codecs-ffmpeg_${CHROMIUM_VERSION}_${CHROMIUM_DISTRO}.deb"
-    source_url="${source_base_url}/${file}"
-    target="${target_path}/${file}"
-
-    refresh_file "${section}" "${file}" "${source_url}" "${target}"
-
-    file="chromium-browser-l10n_${CHROMIUM_VERSION}_all.deb"
-    source_url="${source_base_url}/${file}"
-    target="${target_path}/${file}"
-
-    refresh_file "${section}" "${file}" "${source_url}" "${target}"
-}
-
 ### ==========
 ### cache_main
 ### ==========
@@ -224,12 +196,6 @@ main() {
         if [[ $? -ne 0 ]] ; then return 1 ; fi
 
         cache_websockify
-        if [[ $? -ne 0 ]] ; then return 1 ; fi
-    fi
-
-    if [[ "${FEATURES_CHROMIUM}" == "1" ]] ; then
-
-        cache_chromium
         if [[ $? -ne 0 ]] ; then return 1 ; fi
     fi
 
