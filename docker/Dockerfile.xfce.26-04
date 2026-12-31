@@ -12,6 +12,7 @@ ARG ARG_HEADLESS_USER_GROUP_NAME=headless
 ARG ARG_SUDO_INITIAL_PW=headless
 ARG ARG_HOME=/home/headless
 
+
 ###############
 ### stage_cache
 ###############
@@ -336,8 +337,6 @@ COPY ./xfce-brave/src/home/readme*.md "${HOME}"/
 
 FROM merge_stage_vnc AS stage_chromium
 ARG ARG_APT_NO_RECOMMENDS
-ARG ARG_CHROMIUM_DISTRO
-ARG ARG_CHROMIUM_VERSION
 
 ENV \
     FEATURES_BUILD_SLIM_CHROMIUM="${ARG_APT_NO_RECOMMENDS:+1}" \
